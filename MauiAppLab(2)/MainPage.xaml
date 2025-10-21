@@ -1,0 +1,177 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppLab_2_.MainPage"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- Header with Purple Background -->
+            <Grid BackgroundColor="#5B2C91"
+                  ColumnDefinitions="*,Auto"
+                  VerticalOptions="Start"
+                  Padding="0">
+                <Grid.Padding>
+                    <OnPlatform x:TypeArguments="Thickness">
+                        <On Platform="Android, iOS" Value="20,15" />
+                        <On Platform="WinUI" Value="30,20,30,20" />
+                    </OnPlatform>
+                </Grid.Padding>
+
+                <!-- 左边标题 -->
+                <Label Text="Home"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Start" />
+
+                <!-- 右边名字与ID垂直排列 -->
+                <VerticalStackLayout Grid.Column="1"
+                                     Spacing="2"
+                                     VerticalOptions="Center"
+                                     HorizontalOptions="End"
+                                     Margin="0,0,5,0">
+                    <Label Text="CLAYRON LIM XIN JING"
+                           FontSize="13"
+                           TextColor="White"
+                           HorizontalOptions="End"
+                           LineBreakMode="TailTruncation"/>
+                    <Label Text="BCS23090037"
+                           FontSize="13"
+                           TextColor="White"
+                           HorizontalOptions="End"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Image with Responsive Height -->
+            <Grid>
+                <Image Source="anon.png"
+                       Aspect="AspectFill"
+                       HorizontalOptions="Fill"
+                       VerticalOptions="FillAndExpand">
+                    <Image.HeightRequest>
+                        <OnIdiom x:TypeArguments="x:Double">
+                            <OnIdiom.Phone>250</OnIdiom.Phone>
+                            <OnIdiom.Tablet>350</OnIdiom.Tablet>
+                            <OnIdiom.Desktop>300</OnIdiom.Desktop>
+                        </OnIdiom>
+                    </Image.HeightRequest>
+                </Image>
+            </Grid>
+
+            <!-- Content Section with Responsive Padding -->
+            <VerticalStackLayout BackgroundColor="White">
+                <VerticalStackLayout.Padding>
+                    <OnIdiom x:TypeArguments="Thickness">
+                        <OnIdiom.Phone>20,20,20,20</OnIdiom.Phone>
+                        <OnIdiom.Tablet>40,30,40,30</OnIdiom.Tablet>
+                        <OnIdiom.Desktop>80,30,80,30</OnIdiom.Desktop>
+                    </OnIdiom>
+                </VerticalStackLayout.Padding>
+                <VerticalStackLayout.Spacing>15</VerticalStackLayout.Spacing>
+
+                <!-- Name and Gender Row -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Robin Hood" FontAttributes="Bold" TextColor="#333" VerticalOptions="Center">
+                        <Label.FontSize>
+                            <OnIdiom x:TypeArguments="x:Double">
+                                <OnIdiom.Phone>20</OnIdiom.Phone>
+                                <OnIdiom.Tablet>24</OnIdiom.Tablet>
+                                <OnIdiom.Desktop>22</OnIdiom.Desktop>
+                            </OnIdiom>
+                        </Label.FontSize>
+                    </Label>
+                    <Label Text="♂" FontSize="20" TextColor="#4A90E2" HorizontalOptions="End" VerticalOptions="Center"/>
+                </Grid>
+
+                <!-- Breed -->
+                <Label Text="Pug" FontSize="14" TextColor="#888" Margin="0,-10,0,0"/>
+
+                <!-- Age with Icon -->
+                <HorizontalStackLayout Spacing="5">
+                    <Label Text="⏱" FontSize="14" TextColor="#888"/>
+                    <Label Text="1 year old" FontSize="14" TextColor="#888"/>
+                </HorizontalStackLayout>
+
+                <!-- Location with Icon -->
+                <HorizontalStackLayout Spacing="5">
+                    <Label Text="📍" FontSize="14" TextColor="#E74C3C"/>
+                    <Label Text="3B,Lorong 88, Taman Rantau Panjang, 96000 Sibu, Sarawak"
+                           FontSize="12" TextColor="#888"
+                           LineBreakMode="WordWrap"
+                           VerticalOptions="Center"
+                           MaximumWidthRequest="450"/>
+                </HorizontalStackLayout>
+
+                <!-- Separator Line -->
+                <BoxView HeightRequest="1" BackgroundColor="#E0E0E0" Margin="0,10"/>
+
+                <!-- Owner Section -->
+                <Grid ColumnDefinitions="50,*,Auto" ColumnSpacing="10" VerticalOptions="Start">
+                    <!-- Owner Image -->
+                    <Frame BackgroundColor="#E8E8E8" CornerRadius="25"
+                           HeightRequest="50" WidthRequest="50"
+                           Padding="0" HasShadow="False" VerticalOptions="Start"
+                           BorderColor="Transparent" IsClippedToBounds="True">
+                        <Image Source="soyorin.png" Aspect="AspectFill"/>
+                    </Frame>
+
+                    <!-- Owner Info -->
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="Soyorin" FontSize="14" FontAttributes="Bold" TextColor="#333"/>
+                        <Label Text="Owner" FontSize="12" TextColor="#888"/>
+                    </VerticalStackLayout>
+
+                    <!-- Date -->
+                    <Label Grid.Column="2" Text="1.11.2024" FontSize="12" TextColor="#888" VerticalOptions="Center"/>
+                </Grid>
+
+                <!-- Description -->
+                <Label Text="Hi! anon is a doll, she will smile at you forever!"
+                       FontSize="13" TextColor="#666"
+                       LineBreakMode="WordWrap"
+                       Margin="0,5,0,10"/>
+
+                <!-- Bottom Buttons -->
+                <Grid ColumnSpacing="10" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.Padding>
+                        <OnIdiom x:TypeArguments="Thickness">
+                            <OnIdiom.Phone>0</OnIdiom.Phone>
+                            <OnIdiom.Desktop>0,0,0,20</OnIdiom.Desktop>
+                        </OnIdiom>
+                    </Grid.Padding>
+
+                    <!-- Favorite Button -->
+                    <Frame BackgroundColor="White"
+                           BorderColor="#FFD700"
+                           CornerRadius="25"
+                           HeightRequest="50"
+                           WidthRequest="50"
+                           Padding="0"
+                           HasShadow="False">
+                        <Label Text="♡"
+                               FontSize="24"
+                               TextColor="#FFD700"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Frame>
+
+                    <!-- Adoption Button -->
+                    <Button Grid.Column="1"
+                            Text="Adoption"
+                            BackgroundColor="#FFD700"
+                            TextColor="Black"
+                            FontAttributes="Bold"
+                            CornerRadius="25"
+                            HeightRequest="50"/>
+                </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
