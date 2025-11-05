@@ -170,6 +170,16 @@
                             FontAttributes="Bold"
                             CornerRadius="25"
                             HeightRequest="50"/>
+
+                    <!-- Add MVVM Binding Example Section -->
+                    <VerticalStackLayout Margin="0,30,0,30" BackgroundColor="#F9F9F9" Padding="10">
+                        <Label Text="MVVM Binding Demo" FontAttributes="Bold" FontSize="18" HorizontalOptions="Center" />
+                        <Image Source="{Binding Model.Image}" HeightRequest="150" HorizontalOptions="Center" />
+                        <Label Text="{Binding Model.Hello}" FontSize="20" HorizontalOptions="Center" />
+                        <Label Text="{Binding Model.Welcome}" FontSize="14" HorizontalOptions="Center" />
+                        <Button Text="{Binding Message}" Command="{Binding TestCommand}" />
+                    </VerticalStackLayout>
+                    
                 </Grid>
             </VerticalStackLayout>
         </VerticalStackLayout>
